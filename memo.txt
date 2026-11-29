@@ -1,9 +1,0 @@
-esp32-p4-core-dev-kit の USB2ポートをこのPCに接続しています。
-デバッグ用の UARTポートは COM13 になっています。
-ESP-IDF も C:\esp\v6.1 以下にあり、アンプルも参照できます。
-C:\esp\v6.1\esp-idf\examples\get-started\hello_world のサンプルは動作しました。
-
-今 RaspberryPI カメラ V2 (Sony IMX219) をこのボードに接続しています。
-
-新規のプロジェクトを作って、UVCカメラとして動くところまで作成してください。
-
