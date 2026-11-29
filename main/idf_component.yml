@@ -1,0 +1,5 @@
+dependencies:
+  idf: ">=6.1"
+  espressif/esp_video: "^2.4"
+  espressif/usb_device_uvc: "1.2.*"
+  mushbraindave/esp_cam_sensor_imx: "0.4.0"
