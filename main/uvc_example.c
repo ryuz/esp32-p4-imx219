@@ -246,7 +246,7 @@ static esp_err_t video_start_cb(uvc_format_t uvc_format, int width, int height, 
         capture_fmt = V4L2_PIX_FMT_YUV420;
     }
 
-    /* Configure camera interface capture stream */
+    ESP_LOGI(TAG, "Configuring camera capture, format=0x%08lx", (unsigned long)capture_fmt);
 
     memset(&format, 0, sizeof(format));
     format.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -282,7 +282,7 @@ static esp_err_t video_start_cb(uvc_format_t uvc_format, int width, int height, 
         ESP_ERROR_CHECK(ioctl(uvc->cap_fd, VIDIOC_QBUF, &buf));
     }
 
-    /* Configure codec output stream */
+    ESP_LOGI(TAG, "Configuring JPEG input");
 
     memset(&format, 0, sizeof(format));
     format.type = V4L2_BUF_TYPE_VIDEO_OUTPUT;
@@ -297,7 +297,7 @@ static esp_err_t video_start_cb(uvc_format_t uvc_format, int width, int height, 
     req.memory = V4L2_MEMORY_USERPTR;
     ESP_ERROR_CHECK(ioctl(uvc->m2m_fd, VIDIOC_REQBUFS, &req));
 
-    /* Configure codec capture stream */
+    ESP_LOGI(TAG, "Configuring JPEG output");
 
     memset(&format, 0, sizeof(format));
     format.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
@@ -324,6 +324,7 @@ static esp_err_t video_start_cb(uvc_format_t uvc_format, int width, int height, 
 
     ESP_ERROR_CHECK(ioctl(uvc->m2m_fd, VIDIOC_QBUF, &buf));
 
+    ESP_LOGI(TAG, "Starting JPEG and camera streams");
     type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     ESP_ERROR_CHECK(ioctl(uvc->m2m_fd, VIDIOC_STREAMON, &type));
     type = V4L2_BUF_TYPE_VIDEO_OUTPUT;
@@ -332,6 +333,7 @@ static esp_err_t video_start_cb(uvc_format_t uvc_format, int width, int height, 
     type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     ESP_ERROR_CHECK(ioctl(uvc->cap_fd, VIDIOC_STREAMON, &type));
 
+    ESP_LOGI(TAG, "Camera stream started");
     return ESP_OK;
 }
 
